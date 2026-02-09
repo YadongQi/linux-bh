@@ -2338,6 +2338,9 @@ static int resctrl_mkdir_event_configs(struct rdt_resource *r, struct kernfs_nod
 		if (ret)
 			goto out;
 
+		if (!resctrl_arch_is_evt_configurable(mevt->evtid, true))
+			continue;
+
 		ret = rdtgroup_add_files(kn_subdir2, RFTYPE_ASSIGN_CONFIG);
 		if (ret)
 			break;
